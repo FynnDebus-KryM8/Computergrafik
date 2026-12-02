@@ -21,7 +21,6 @@
 #include <vector>
 #include <iostream>
 #include <fstream>
-#include <math.h>
 
 //-----------------------------------------------------------------------------
 
@@ -245,12 +244,9 @@ vec3 Raytracer::trace(const Ray& ray, const int depth)
      * the color computed by local Phong lighthing (use `material.mirror` as weight)
      * - check whether your recursive algorithm reflects the ray `max_depth_` times
      */
-    if (material.mirror > 0) {
-        Ray reflected_ray = Ray(point, reflect(ray.direction_, normal));
-        return color + (material.mirror * trace(reflected_ray, depth + 1));
-    }
-    else return color;
 
+
+    return color;
 }
 
 //-----------------------------------------------------------------------------
@@ -288,27 +284,6 @@ vec3 Raytracer::lighting(const vec3& point, const vec3& normal,
                          const vec3& view, const Material& material) const
 {
     vec3 color(0.0, 0.0, 0.0);
-
-    color += ambience_ * material.ambient;
-
-
-    for (Light l : lights_) {
-        vec3 l_ = (l.position - point);
-        l_ = l_ / norm(l_);
-        //vec3 r = 2.0 * normal * (dot(normal, l_)) - l_;
-        vec3 r = mirror(l_, normal);
-        double n_l = dot(normal, l_);
-        double r_v = dot(r, view);
-
-        if (!(n_l < 0)) {
-            color += l.color * material.diffuse * n_l;
-            if (!(r_v < 0))
-                color += l.color * material.specular * pow(r_v, material.shininess);
-        }
-       
-    }
-
-    
 
     /** \todo
     * Compute the Phong lighting:

@@ -25,32 +25,6 @@ bool Plane::intersect(const Ray& ray, vec3& intersection_point,
 {
     intersection_diffuse = material_.diffuse;
 
-    double d = dot(normal_, center_);
-    double n_o = dot(normal_, ray.origin_);
-    double n_dir = dot(normal_, ray.direction_);
-
-    if (n_dir == 0) return false;
-    double t = (d - n_o) / (n_dir);
-
-    if (t > 1e-5) {
-
-    //std::cout << t << std::endl;
-    intersection_distance = DBL_MAX;
-    if (t < intersection_distance)
-        intersection_distance = t;
-
-    // was the intersection not just a numerical problem?
-    if (intersection_distance != DBL_MAX)
-    {
-        //std::cout << n_dir << std::endl;
-        // return intersection data
-        intersection_point = ray(intersection_distance);
-        intersection_normal = normal_;
-
-        return true;
-    }
-    }
-
     /** \todo
  * - compute the intersection of the plane with `ray`
  * - if ray and plane are parallel there is no intersection
